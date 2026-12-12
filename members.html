@@ -25,23 +25,13 @@ permalink: /members/
   <p class="muted">종로구의회 의원 10명 모두를 같은 항목, 같은 기준으로 기록합니다. 정당은 표시하지 않고, 점수나 순위도 매기지 않습니다. 모든 내용은 종로구의회 회의록에 근거합니다.</p>
 </section>
 
-<section class="block">
-  <h3>제10대 종로구의회 의원</h3>
-  <ul class="council">
-  {% for m in site.data.council %}
-    <li><img src="{{ '/assets/members/' | append: m.photo | relative_url }}" alt="{{ m.name }} 의원" width="80" height="80" loading="lazy"><b>{{ m.name }}</b><small>{{ m.role }}<br>{{ m.district }}</small></li>
-  {% endfor %}
-  </ul>
-  <p class="photo-credit">의원 사진: 종로구의회 홈페이지</p>
-</section>
-
 {% if site.data.members.size > 0 %}
 <p class="muted small">기록 기간: 제355회 정례회 (2026.11.20 ~ 12.11) · 본회의 3회, 상임위원회 13회, 예산결산특별위원회 3회</p>
 <div class="mgrid">
 {% for m in site.data.members %}
   <article class="mcard">
     <div class="mhead">
-      {% if m.photo %}<img class="mphoto" src="{{ m.photo | relative_url }}" alt="{{ m.name }} 의원 사진" loading="lazy">{% else %}<span class="mphoto ph" aria-hidden="true">{{ m.name | slice: 0 }}</span>{% endif %}
+      {% assign c = site.data.council | where: "name", m.name | first %}{% if c and c.photo %}<img class="mphoto" src="{{ '/assets/members/' | append: c.photo | relative_url }}" alt="{{ m.name }} 의원 사진" width="64" height="64" loading="lazy">{% else %}<span class="mphoto ph" aria-hidden="true">{{ m.name | slice: 0 }}</span>{% endif %}
       <div><h3>{{ m.name }}</h3><p>{{ m.role }}<br>{{ m.district }}</p></div>
     </div>
     <dl class="mstats">
@@ -54,7 +44,7 @@ permalink: /members/
   </article>
 {% endfor %}
 </div>
-<p class="muted small">사진 출처: 종로구의회 · 회의록 출처: 종로구의회 회의록검색시스템</p>
+<p class="muted small">의원 사진: 종로구의회 홈페이지 · 회의록 출처: 종로구의회 회의록검색시스템</p>
 {% else %}
 <p class="empty">첫 회기 보고서의 검수가 끝나면 실제 의원 이름과 기록으로 채워집니다.</p>
 {% endif %}
