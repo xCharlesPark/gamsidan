@@ -1,9 +1,40 @@
-{% comment %}
-  본문에 [칭찬] [지켜봄] [확인 필요] [우려] [비판] 처럼 쓰면 판정 배지로 바꿔 줍니다.
-  제목이나 목록 맨 앞에 쓰면 됩니다. 예) ### [칭찬] 경로당 냉난방비 증액
-{% endcomment %}{% assign out = include.html
+{%- comment -%}
+  보고서 본문을 꾸며 줍니다.
+  - 제목(###) 하나와 그 아래 목록을 카드 하나로 묶습니다.
+  - 제목 맨 앞 [칭찬] [지켜봄] [확인 필요] [우려] [비판] 은 색 배지로 바뀝니다.
+  - '누가:' 줄에 나오는 의원 이름을 찾아 사진을 붙입니다 (_data/council.yml).
+{%- endcomment -%}
+{%- capture body -%}
+{%- assign parts = include.html | split: "<h3" -%}
+{{ parts[0] }}
+{%- for part in parts offset:1 -%}
+  {%- assign sub = part | split: "<h2" -%}
+  {%- assign card = sub[0] -%}
+  {%- assign vc = "" -%}
+  {%- if card contains ">[칭찬] " -%}{%- assign vc = "칭찬" -%}
+  {%- elsif card contains ">[지켜봄] " -%}{%- assign vc = "지켜봄" -%}
+  {%- elsif card contains ">[확인 필요] " -%}{%- assign vc = "확인필요" -%}
+  {%- elsif card contains ">[우려] " -%}{%- assign vc = "우려" -%}
+  {%- elsif card contains ">[비판] " -%}{%- assign vc = "비판" -%}
+  {%- endif -%}
+  {%- assign who = "" -%}
+  {%- assign wsplit = card | split: "누가:</strong>" -%}
+  {%- if wsplit.size > 1 -%}{%- assign who = wsplit[1] | split: "</li>" | first -%}{%- endif -%}
+  {%- capture photos -%}
+    {%- for m in site.data.council -%}
+      {%- if who contains m.name -%}
+<figure class="who"><img src="{{ '/assets/members/' | append: m.photo | relative_url }}" alt="{{ m.name }} 의원" loading="lazy" width="56" height="56"><figcaption><b>{{ m.name }}</b><small>{{ m.role }} · {{ m.district }}</small></figcaption></figure>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture closing -%}</h3>{%- if photos != "" -%}<div class="whos">{{ photos }}</div>{%- endif -%}{%- endcapture -%}
+<section class="item{% if vc != '' %} item-{{ vc }}{% endif %}"><h3{{ card | replace_first: "</h3>", closing }}</section>
+  {%- for rest in sub offset:1 -%}<h2{{ rest }}{%- endfor -%}
+{%- endfor -%}
+{%- endcapture -%}
+{{ body
   | replace: ">[칭찬] ", '><span class="v v-칭찬">칭찬</span>'
   | replace: ">[지켜봄] ", '><span class="v v-지켜봄">지켜봄</span>'
   | replace: ">[확인 필요] ", '><span class="v v-확인필요">확인 필요</span>'
   | replace: ">[우려] ", '><span class="v v-우려">우려</span>'
-  | replace: ">[비판] ", '><span class="v v-비판">비판</span>' %}{{ out }}
+  | replace: ">[비판] ", '><span class="v v-비판">비판</span>' }}
