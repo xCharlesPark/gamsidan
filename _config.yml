@@ -14,7 +14,7 @@ url: "https://xcharlespark.github.io"
 baseurl: "/gamsidan"
 
 # 참여 신청 창구 (예: 구글 설문지 주소). 비워 두면 '준비 중'으로 표시됩니다.
-join_form_url: ""
+join_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSfIv-ct-1O-C6hfjhhKuQERp7dbBjq9cXKf-huFD9ku9XTAuw/viewform"
 # 공개 문의처 (단체용 이메일 등). 비워 두면 '운영 시작 후 안내'로 표시됩니다.
 contact: ""
 
