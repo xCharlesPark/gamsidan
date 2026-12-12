@@ -10,6 +10,16 @@ permalink: /members/
   <p class="muted">종로구의회 의원 모두를 같은 항목, 같은 기준으로 기록합니다. 정당은 표시하되 색으로 구분하지 않고, 점수나 순위는 매기지 않습니다.</p>
 </section>
 
+<section class="block">
+  <h3>제10대 종로구의회 의원</h3>
+  <ul class="council">
+  {% for m in site.data.council %}
+    <li><img src="{{ '/assets/members/' | append: m.photo | relative_url }}" alt="{{ m.name }} 의원" width="80" height="80" loading="lazy"><b>{{ m.name }}</b><small>{{ m.role }}<br>{{ m.district }}</small></li>
+  {% endfor %}
+  </ul>
+  <p class="photo-credit">의원 사진: 종로구의회 홈페이지</p>
+</section>
+
 {% if site.data.members.size > 0 %}
 <div class="tbl">
   <table>
