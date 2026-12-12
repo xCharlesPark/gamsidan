@@ -4,24 +4,47 @@ title: 의원 기록
 section: members
 permalink: /members/
 ---
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;align-content:start}
+.mhead{display:flex;gap:14px;align-items:center}
+.mphoto{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--bg);border:1px solid var(--line);flex:none}
+.mphoto.ph{display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--muted)}
+.mhead h3{font-size:1.25rem}
+.mhead p{margin:2px 0 0;color:var(--muted);font-size:.85rem;line-height:1.4}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0}
+.mstats div{background:var(--surface);padding:10px 12px}
+.mstats dt{font-size:.75rem;color:var(--muted);font-weight:600}
+.mstats dd{margin:2px 0 0;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.92rem}
+.mnotes{margin:0;padding-left:1.1em;font-size:.9rem;color:var(--ink)}
+.mnotes li{margin:4px 0}
+</style>
 <section class="block">
   <span class="eyebrow">의원 기록</span>
   <h2>의원별 의정활동 기록</h2>
-  <p class="muted">종로구의회 의원 모두를 같은 항목, 같은 기준으로 기록합니다. 정당은 표시하되 색으로 구분하지 않고, 점수나 순위는 매기지 않습니다.</p>
+  <p class="muted">종로구의회 의원 10명 모두를 같은 항목, 같은 기준으로 기록합니다. 정당은 표시하지 않고, 점수나 순위도 매기지 않습니다. 모든 내용은 종로구의회 회의록에 근거합니다.</p>
 </section>
 
 {% if site.data.members.size > 0 %}
-<div class="tbl">
-  <table>
-    <thead><tr><th>의원</th><th>소속</th><th>지역구</th><th class="num">출석</th><th class="num">발언</th><th class="num">발의(대표/공동)</th><th class="num">표결 참여</th></tr></thead>
-    <tbody>
-    {% for m in site.data.members %}
-      <tr><td>{{ m.name }}</td><td>{{ m.party }}</td><td>{{ m.district }}</td><td class="num">{{ m.attendance }}</td><td class="num">{{ m.speeches }}</td><td class="num">{{ m.bills }}</td><td class="num">{{ m.votes }}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
+<p class="muted small">기록 기간: 제355회 정례회 (2026.11.20 ~ 12.11) · 본회의 3회, 상임위원회 13회, 예산결산특별위원회 3회</p>
+<div class="mgrid">
+{% for m in site.data.members %}
+  <article class="mcard">
+    <div class="mhead">
+      {% assign c = site.data.council | where: "name", m.name | first %}{% if c and c.photo %}<img class="mphoto" src="{{ '/assets/members/' | append: c.photo | relative_url }}" alt="{{ m.name }} 의원 사진" width="64" height="64" loading="lazy">{% else %}<span class="mphoto ph" aria-hidden="true">{{ m.name | slice: 0 }}</span>{% endif %}
+      <div><h3>{{ m.name }}</h3><p>{{ m.role }}<br>{{ m.district }}</p></div>
+    </div>
+    <dl class="mstats">
+      <div><dt>출석</dt><dd>{{ m.attendance }}</dd></div>
+      <div><dt>발언</dt><dd>{{ m.speeches }}</dd></div>
+      <div><dt>발의 (대표/공동)</dt><dd>{{ m.bills }}</dd></div>
+      <div><dt>본회의 표결 참여</dt><dd>{{ m.votes }}</dd></div>
+    </dl>
+    {% if m.notes %}<ul class="mnotes">{% for n in m.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+  </article>
+{% endfor %}
 </div>
-<p class="muted small">기록 기간: {{ site.data.members[0].period }}</p>
+<p class="muted small">의원 사진: 종로구의회 홈페이지 · 회의록 출처: 종로구의회 회의록검색시스템</p>
 {% else %}
 <p class="empty">첫 회기 보고서의 검수가 끝나면 실제 의원 이름과 기록으로 채워집니다.</p>
 {% endif %}
@@ -29,9 +52,9 @@ permalink: /members/
 <section class="block">
   <h3>기록 기준</h3>
   <dl class="criteria">
-    <div class="card"><dt>출석</dt><dd>출석한 회의 수 / 열린 회의 수. 본회의와 소속 상임위원회를 따로 셉니다. 청가(사전 신청한 불참)는 따로 표시합니다.</dd></div>
-    <div class="card"><dt>발언</dt><dd>회의록에 질의, 토론, 5분 자유발언으로 남은 횟수. 사회(진행) 발언은 빼고 셉니다.</dd></div>
-    <div class="card"><dt>발의</dt><dd>대표 발의 건수와 공동 발의 건수를 나눠 적습니다.</dd></div>
-    <div class="card"><dt>표결 참여</dt><dd>표결에 참여한 안건 수 / 표결한 안건 수. 기록표결이면 찬성·반대·기권까지 적습니다.</dd></div>
+    <div class="card"><dt>출석</dt><dd>본회의 출석 수와 소속 위원회(상임위원회·예산결산특별위원회) 출석 수를 따로 적습니다. 청가(사전 신청한 불참)가 있으면 따로 표시합니다.</dd></div>
+    <div class="card"><dt>발언</dt><dd>본회의: 구정질문·보충질문·토론·5분 자유발언 횟수(서면 구정질문은 따로 표시). 위원회: 질의·토론에 참여한 안건 수(함께 상정된 안건은 한 묶음). 의장·위원장의 사회 발언, 제안설명, 인사말은 빼고 셉니다.</dd></div>
+    <div class="card"><dt>발의</dt><dd>본회의에서 처리된 의원 발의 안건 기준. 대표 발의 건수와, 본인이 대표가 아닌 공동 발의 건수를 나눠 적습니다.</dd></div>
+    <div class="card"><dt>표결 참여</dt><dd>회의록 '표결 찬반 의원 성명'에 남은 본회의 표결 중 참여한 건수. 위원회는 의원별 표결 기록이 남지 않아 제외합니다. 찬반이 갈린 표결은 메모에 적습니다.</dd></div>
   </dl>
 </section>

@@ -1,0 +1,43 @@
+# 종로구의회 제10대 의원 (사진 출처: 종로구의회 홈페이지 의원 소개)
+# 보고서 항목의 '누가:' 줄에 이름이 나오면 그 의원 사진이 자동으로 붙습니다.
+# 사진 파일은 assets/members/ 에 있습니다.
+- name: 여봉무
+  role: 의장
+  district: 가선거구
+  photo: yeo-bongmu.jpg
+- name: 이시훈
+  role: 부의장
+  district: 라선거구
+  photo: lee-sihun.jpg
+- name: 유양순
+  role: 운영위원장
+  district: 라선거구
+  photo: yu-yangsun.jpg
+- name: 노진경
+  role: 행정문화위원장
+  district: 나선거구
+  photo: noh-jingyeong.jpg
+- name: 강수은
+  role: 도시복지위원장
+  district: 비례대표
+  photo: kang-sueun.jpg
+- name: 이미자
+  role: 의원
+  district: 다선거구
+  photo: lee-mija.jpg
+- name: 김종보
+  role: 의원
+  district: 라선거구
+  photo: kim-jongbo.jpg
+- name: 박희연
+  role: 의원
+  district: 다선거구
+  photo: park-heeyeon.jpg
+- name: 신기수
+  role: 윤리특별위원장
+  district: 가선거구
+  photo: shin-gisu.jpg
+- name: 김호준
+  role: 의원
+  district: 나선거구
+  photo: kim-hojun.jpg
