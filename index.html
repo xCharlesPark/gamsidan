@@ -1,0 +1,27 @@
+---
+layout: default
+title: 종로구 의정감시단
+section: home
+---
+<section class="hero">
+  <span class="eyebrow">종로구의회를 구민의 눈으로 기록합니다</span>
+  <h1>구민이 <em>보고</em> 있습니다.</h1>
+  <p class="lead">종로구의회가 무엇을 결정했고 그 결정이 구민에게 어떤 도움이 되었는지, 회의 기록과 언론 보도를 바탕으로 정리해 공개합니다. 소속 정당과 상관없이 모든 의원을 같은 기준으로 봅니다.</p>
+  <div class="btns"><a class="btn primary" href="{{ '/reports/' | relative_url }}">보고서 보기</a><a class="btn" href="{{ '/join/' | relative_url }}">감시단 참여하기</a></div>
+</section>
+
+<section class="block">
+  <header><h2>최신 보고서</h2><a href="{{ '/reports/' | relative_url }}">전체 목록</a></header>
+  {% include report-list.html limit=3 %}
+</section>
+
+<section class="block">
+  <header><h2>무엇을 보나요</h2></header>
+  <div class="grid4">
+    <div><span class="k">출석</span><p>본회의와 상임위원회에 실제로 자리했는지</p></div>
+    <div><span class="k">발언</span><p>회의록에 남은 질의와 발언의 내용</p></div>
+    <div><span class="k">발의</span><p>대표 발의하거나 함께 발의한 조례와 안건</p></div>
+    <div><span class="k">표결</span><p>안건마다 찬성, 반대, 기권, 불참 중 무엇을 했는지</p></div>
+  </div>
+  <p class="muted small">모든 기록은 종로구의회 회의록·의안 정보 등 공개 자료와 언론 보도에서 가져오며, 보고서마다 출처를 함께 적습니다.</p>
+</section>

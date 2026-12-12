@@ -1,0 +1,37 @@
+---
+layout: default
+title: 의원 기록
+section: members
+permalink: /members/
+---
+<section class="block">
+  <span class="eyebrow">의원 기록</span>
+  <h2>의원별 의정활동 기록</h2>
+  <p class="muted">종로구의회 의원 모두를 같은 항목, 같은 기준으로 기록합니다. 정당은 표시하되 색으로 구분하지 않고, 점수나 순위는 매기지 않습니다.</p>
+</section>
+
+{% if site.data.members.size > 0 %}
+<div class="tbl">
+  <table>
+    <thead><tr><th>의원</th><th>소속</th><th>지역구</th><th class="num">출석</th><th class="num">발언</th><th class="num">발의(대표/공동)</th><th class="num">표결 참여</th></tr></thead>
+    <tbody>
+    {% for m in site.data.members %}
+      <tr><td>{{ m.name }}</td><td>{{ m.party }}</td><td>{{ m.district }}</td><td class="num">{{ m.attendance }}</td><td class="num">{{ m.speeches }}</td><td class="num">{{ m.bills }}</td><td class="num">{{ m.votes }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="muted small">기록 기간: {{ site.data.members[0].period }}</p>
+{% else %}
+<p class="empty">첫 회기 보고서의 검수가 끝나면 실제 의원 이름과 기록으로 채워집니다.</p>
+{% endif %}
+
+<section class="block">
+  <h3>기록 기준</h3>
+  <dl class="criteria">
+    <div class="card"><dt>출석</dt><dd>출석한 회의 수 / 열린 회의 수. 본회의와 소속 상임위원회를 따로 셉니다. 청가(사전 신청한 불참)는 따로 표시합니다.</dd></div>
+    <div class="card"><dt>발언</dt><dd>회의록에 질의, 토론, 5분 자유발언으로 남은 횟수. 사회(진행) 발언은 빼고 셉니다.</dd></div>
+    <div class="card"><dt>발의</dt><dd>대표 발의 건수와 공동 발의 건수를 나눠 적습니다.</dd></div>
+    <div class="card"><dt>표결 참여</dt><dd>표결에 참여한 안건 수 / 표결한 안건 수. 기록표결이면 찬성·반대·기권까지 적습니다.</dd></div>
+  </dl>
+</section>

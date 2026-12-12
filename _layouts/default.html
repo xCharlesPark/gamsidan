@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title and page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description | strip_html | strip_newlines | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ page.summary | default: site.description | strip_html | strip_newlines | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="icon" href="{{ '/assets/eye.svg' | relative_url }}" type="image/svg+xml">
+</head>
+<body>
+{% assign section = page.section | default: page.collection %}
+<header class="top"><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈">
+    <svg class="eye" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10S6 23 2 16z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="5" fill="var(--accent)"/></svg>
+    <b>{{ site.title }}</b>
+  </a>
+  <nav class="menu" aria-label="주요 메뉴">
+    <a href="{{ '/' | relative_url }}"{% if section == "home" %} aria-current="page"{% endif %}>홈</a>
+    <a href="{{ '/reports/' | relative_url }}"{% if section == "reports" %} aria-current="page"{% endif %}>보고서</a>
+    <a href="{{ '/members/' | relative_url }}"{% if section == "members" %} aria-current="page"{% endif %}>의원 기록</a>
+    <a href="{{ '/about/' | relative_url }}"{% if section == "about" %} aria-current="page"{% endif %}>단체 소개</a>
+    <a href="{{ '/join/' | relative_url }}"{% if section == "join" %} aria-current="page"{% endif %}>참여하기</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+{{ content }}
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>{{ site.title }} · {{ site.tagline }}</span>
+  <span>정정 요청과 문의: {% if site.contact != "" %}{{ site.contact }}{% else %}운영 시작 후 안내{% endif %}</span>
+</div></footer>
+</body>
+</html>
