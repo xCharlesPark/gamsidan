@@ -1,6 +1,7 @@
 # 종로구의회 제10대 의원 (사진 출처: 종로구의회 홈페이지 의원 소개)
 # 보고서 항목의 '누가:' 줄에 이름이 나오면 그 의원 사진이 자동으로 붙습니다.
 # 사진 파일은 assets/members/ 에 있습니다.
+# 순서: 직책순(의장, 부의장, 상임위원장 운영·행정문화·도시복지, 상설 특별위원장 윤리), 그 밖의 의원은 기존 순서. 예결특위원장은 회기마다 바뀌어 넣지 않음.
 - name: 여봉무
   role: 의장
   district: 가선거구
@@ -21,6 +22,10 @@
   role: 도시복지위원장
   district: 비례대표
   photo: kang-sueun.jpg
+- name: 신기수
+  role: 윤리특별위원장
+  district: 가선거구
+  photo: shin-gisu.jpg
 - name: 이미자
   role: 의원
   district: 다선거구
@@ -33,10 +38,6 @@
   role: 의원
   district: 다선거구
   photo: park-heeyeon.jpg
-- name: 신기수
-  role: 윤리특별위원장
-  district: 가선거구
-  photo: shin-gisu.jpg
 - name: 김호준
   role: 의원
   district: 나선거구
