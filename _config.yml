@@ -22,6 +22,9 @@ collections:
   reports:
     output: true
     permalink: /reports/:name/
+  minutes:
+    output: true
+    permalink: /minutes/:name/
 
 defaults:
   - scope:
@@ -29,6 +32,12 @@ defaults:
       type: reports
     values:
       layout: report
+  - scope:
+      path: ""
+      type: minutes
+    values:
+      layout: minutes
+      section: minutes
 
 markdown: kramdown
 timezone: Asia/Seoul
@@ -37,6 +46,7 @@ future: true
 exclude:
   - README.md
   - docs/
+  - tools/
   - Gemfile
   - Gemfile.lock
   - vendor/
