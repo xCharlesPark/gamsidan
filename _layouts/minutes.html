@@ -1,0 +1,40 @@
+---
+layout: default
+section: minutes
+---
+<link rel="stylesheet" href="{{ '/assets/minutes.css' | relative_url }}">
+<article class="minutes">
+  <header class="block">
+    <span class="eyebrow"><a href="{{ '/minutes/' | relative_url }}">의사록</a> · 제{{ page.session }}회 {{ page.session_type }}</span>
+    <h2>{{ page.title }}{% if page.provisional %} <span class="tag accent">임시회의록</span>{% endif %}</h2>
+    <div class="m-meta">
+      <span>{{ page.when }}</span>
+      {% if page.place != "" %}<span>{{ page.place }}</span>{% endif %}
+      <a href="{{ page.source_url }}" target="_blank" rel="noopener">종로구의회 원문 보기</a>
+      <a href="https://github.com/{{ site.data.minutes_source.repo }}/blob/{{ site.data.minutes_source.commit }}/{{ page.source_file | uri_escape }}" target="_blank" rel="noopener">원자료 파일</a>
+      {% if page.has_votes %}<a href="#votes">표결 찬반 의원</a>{% endif %}
+    </div>
+    {% if page.provisional %}<p class="notice">종로구의회가 임시회의록으로 공개한 자료입니다. 확정된 회의록에서는 내용이 달라질 수 있습니다.</p>{% endif %}
+  </header>
+
+  {% if page.toc.size > 0 %}
+  <details class="m-box"{% if page.toc.size <= 12 %} open{% endif %}>
+    <summary>안건 바로가기 <span class="muted">{{ page.toc.size }}건</span></summary>
+    <ul>{% for t in page.toc %}<li><a href="#{{ t.id }}">{{ t.title | escape }}</a></li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+  {% if page.attachments.size > 0 %}
+  <details class="m-box">
+    <summary>회의 자료 <span class="muted">{{ page.attachments.size }}건, 종로구의회에서 내려받기</span></summary>
+    <ul>{% for a in page.attachments %}<li><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title | escape }}</a></li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+
+  <div class="m-body" id="m-body" data-file="{{ page.source_file | escape }}" aria-busy="true">
+    <p role="status">회의록을 불러오는 중입니다…</p>
+    <noscript><p class="notice">본문을 보려면 자바스크립트가 켜져 있어야 합니다. 위의 원문 링크로도 볼 수 있습니다.</p></noscript>
+  </div>
+
+  <p class="muted small">회의록 내용은 종로구의회가 공개한 글자 그대로이며, 감시단의 의견이나 평가는 넣지 않았습니다. 공식 기록은 <a href="{{ page.source_url }}" target="_blank" rel="noopener">종로구의회 회의록</a>입니다.</p>
+</article>
+{% include minutes-script.html %}

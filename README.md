@@ -8,6 +8,7 @@
 ## 안내 문서
 
 - [보고서 올리는 법](docs/보고서-올리는-법.md)
+- [의사록 갱신하는 법](docs/의사록-갱신하는-법.md)
 - [보고서 양식](docs/보고서-양식.md)
 - [jongnoeye.kr 도메인 연결하기](docs/도메인-연결.md)
 
@@ -16,6 +17,7 @@
 | 위치 | 내용 |
 |---|---|
 | `_reports/` | 보고서 한 편당 파일 하나 (검수 끝난 것만) |
+| `_minutes/`, `_data/minutes_source.json` | 의사록 목록 자료(회의 정보와 안건 제목, 자동 생성). 회의록 본문은 [원자료 저장소](https://github.com/xCharlesPark/jongno-council-minutes)에만 둡니다 |
 | `_data/members.yml` | 의원별 기록표 |
 | `_config.yml` | 사이트 이름, 주소, 신청서 주소, 문의처 |
 | `index.html`, `about.html` … | 홈, 단체 소개 등 고정 페이지 |
