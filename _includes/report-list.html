@@ -3,7 +3,7 @@
 {% if list.size > 0 %}
 <ul class="reports">
 {% for r in list %}
-  <li><a class="item card" href="{{ r.url | relative_url }}">
+  <li><a class="item card" href="{{ r.link | default: r.url | relative_url }}">
     <div class="issue-no">{{ r.issue }}호<small>{{ r.date | date: "%Y.%m.%d" }}</small></div>
     <div style="display:grid;gap:6px;min-width:0">
       <div><span class="tag accent">{{ r.type | default: "보고서" }}</span>{% if r.period %} <span class="muted small">{{ r.period }}</span>{% endif %}</div>
