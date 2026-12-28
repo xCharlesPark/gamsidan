@@ -24,6 +24,7 @@
   <nav class="menu" aria-label="주요 메뉴">
     <a href="{{ '/' | relative_url }}"{% if section == "home" %} aria-current="page"{% endif %}>홈</a>
     <a href="{{ '/reports/' | relative_url }}"{% if section == "reports" %} aria-current="page"{% endif %}>보고서</a>
+    <a href="{{ '/minutes/' | relative_url }}"{% if section == "minutes" %} aria-current="page"{% endif %}>의사록</a>
     <a href="{{ '/members/' | relative_url }}"{% if section == "members" %} aria-current="page"{% endif %}>의원 기록</a>
     <a href="{{ '/about/' | relative_url }}"{% if section == "about" %} aria-current="page"{% endif %}>단체 소개</a>
     <a href="{{ '/join/' | relative_url }}"{% if section == "join" %} aria-current="page"{% endif %}>참여하기</a>
